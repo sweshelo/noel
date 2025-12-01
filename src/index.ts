@@ -11,8 +11,11 @@
  * Learn more at https://developers.cloudflare.com/workers/
  */
 
+import { queue } from "./handlers/queue";
+
 export default {
 	async fetch(request, env, ctx): Promise<Response> {
 		return new Response('Hello World!');
 	},
+	queue: queue,
 } satisfies ExportedHandler<Env>;
