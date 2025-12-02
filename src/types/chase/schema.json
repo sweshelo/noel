@@ -1,0 +1,94 @@
+{
+  "name": "ResultSchema",
+  "strict": true,
+  "schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "result": {
+        "type": "string",
+        "enum": ["WIN", "LOSE", "DRAW"]
+      },
+      "team": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "your": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "charge": { "type": "number" },
+              "member": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "name": { "type": "string" },
+                    "achievement": { "type": "string" },
+                    "score": { "type": "number" },
+                    "kill": { "type": "number" },
+                    "charge": { "type": "number" },
+                    "chain": { "type": "number" },
+                    "flight": { "type": "number" },
+                    "assist": { "type": "number" },
+                    "isMVP": { "type": "boolean" },
+                    "isYOU": { "type": "boolean" }
+                  },
+                  "required": [
+                    "name",
+                    "score",
+                    "kill",
+                    "charge",
+                    "chain",
+                    "flight",
+                    "assist"
+                  ]
+                }
+              }
+            },
+            "required": ["charge", "member"]
+          },
+          "enemy": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "charge": { "type": "number" },
+              "member": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "name": { "type": "string" },
+                    "achievement": { "type": "string" },
+                    "score": { "type": "number" },
+                    "kill": { "type": "number" },
+                    "charge": { "type": "number" },
+                    "chain": { "type": "number" },
+                    "flight": { "type": "number" },
+                    "assist": { "type": "number" },
+                    "isMVP": { "type": "boolean" },
+                    "isYOU": { "type": "boolean" }
+                  },
+                  "required": [
+                    "name",
+                    "score",
+                    "kill",
+                    "charge",
+                    "chain",
+                    "flight",
+                    "assist"
+                  ]
+                }
+              }
+            },
+            "required": ["charge", "member"]
+          }
+        },
+        "required": ["your", "enemy"]
+      }
+    },
+    "required": ["result", "team"]
+  }
+}

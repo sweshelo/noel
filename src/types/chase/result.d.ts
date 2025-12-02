@@ -1,7 +1,7 @@
 /* Response Schema */
 interface PersonalResult {
   name: string
-  achievement: string
+  achievement?: string
   score: number
   kill: number
   charge: number
