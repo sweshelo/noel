@@ -7,7 +7,8 @@
 		"dev": "wrangler dev",
 		"start": "wrangler dev",
 		"test": "vitest",
-		"cf-typegen": "wrangler types"
+		"cf-typegen": "wrangler types",
+		"schema:update": "supabase gen types typescript --linked > src/types/database.types.ts"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.3.8",
@@ -18,7 +19,9 @@
 		"lefthook": "^2.0.4"
 	},
 	"dependencies": {
+		"@supabase/supabase-js": "^2.86.0",
 		"openai": "^6.9.1",
+		"supabase": "^2.65.3",
 		"zod": "^4.1.13"
 	}
 }
