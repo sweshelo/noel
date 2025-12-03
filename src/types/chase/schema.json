@@ -25,24 +25,27 @@
                   "additionalProperties": false,
                   "properties": {
                     "name": { "type": "string" },
-                    "achievement": { "type": "string" },
+                    "achievement": { "type": ["string", "null"] },
                     "score": { "type": "number" },
                     "kill": { "type": "number" },
                     "charge": { "type": "number" },
                     "chain": { "type": "number" },
                     "flight": { "type": "number" },
                     "assist": { "type": "number" },
-                    "isMVP": { "type": "boolean" },
-                    "isYOU": { "type": "boolean" }
+                    "isMVP": { "type": ["boolean", "null"] },
+                    "isYOU": { "type": ["boolean", "null"] }
                   },
                   "required": [
                     "name",
+                    "achievement",
                     "score",
                     "kill",
                     "charge",
                     "chain",
                     "flight",
-                    "assist"
+                    "assist",
+                    "isMVP",
+                    "isYOU"
                   ]
                 }
               }
@@ -61,24 +64,27 @@
                   "additionalProperties": false,
                   "properties": {
                     "name": { "type": "string" },
-                    "achievement": { "type": "string" },
+                    "achievement": { "type": ["string", "null"] },
                     "score": { "type": "number" },
                     "kill": { "type": "number" },
                     "charge": { "type": "number" },
                     "chain": { "type": "number" },
                     "flight": { "type": "number" },
                     "assist": { "type": "number" },
-                    "isMVP": { "type": "boolean" },
-                    "isYOU": { "type": "boolean" }
+                    "isMVP": { "type": ["boolean", "null"] },
+                    "isYOU": { "type": ["boolean", "null"] }
                   },
                   "required": [
                     "name",
+                    "achievement",
                     "score",
                     "kill",
                     "charge",
                     "chain",
                     "flight",
-                    "assist"
+                    "assist",
+                    "isMVP",
+                    "isYOU"
                   ]
                 }
               }
