@@ -6,7 +6,7 @@ const prompt = `与えられたゲームのリザルト画面から数値を読�
 
 下部には各チームのメンバーごとの情報と成績が示されます。左端にはキャラ画像が示されます。'YOU' または 'MVP' の表示があれば、'isYou' 'isMvp' フラグを true にしてください。
 パラメータは左上から 'achievement' 'name' 'score' 'kill'(敵を倒した回数) 'charge'(ジュウデン) 'chain'(チェインを繋いだ回数) '逃走P'(flight) 'assist'(アシスト) の項目を読み取ります。
-achievement と name は文字列、charge と assist は少数点1桁までの少数で、残りは整数値です。
+achievement と name は全角の文字列、charge と assist は少数点1桁までの少数で、残りは整数値です。
 `
 
 export const image2result = async (
