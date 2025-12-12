@@ -4,6 +4,7 @@ import { processGameImage } from '../../services/supabase'
 import { getSupabaseClient } from '../../services/supabase/client'
 import { R2MessageSchema } from '../../types/cloudflare/message.schema'
 import type { Database } from '../../types/database.types'
+import { toFullWidth } from '../../utils/text'
 
 const teamResultToInt = (result: ResultSchema['result']) => {
   switch (result) {
@@ -57,7 +58,7 @@ export const queue = async (
       // 得られたJSONを整形
       const results: Result[] = [
         ...(response?.team.your.member.map((result) => ({
-          player_name: result.name,
+          player_name: toFullWidth(result.name),
           team: true,
           is_win: teamResultToInt(response.result),
           is_mvp: result.isMVP,
@@ -68,10 +69,12 @@ export const queue = async (
           chain: result.chain,
           flight: result.flight,
           assist: result.assist,
-          achievement: result.achievement,
+          achievement: result.achievement
+            ? toFullWidth(result.achievement)
+            : undefined,
         })) ?? []),
         ...(response?.team.enemy.member.map((result) => ({
-          player_name: result.name,
+          player_name: toFullWidth(result.name),
           team: false,
           is_win: teamResultToInt(response.result) * -1,
           is_mvp: result.isMVP,
@@ -81,7 +84,9 @@ export const queue = async (
           chain: result.chain,
           flight: result.flight,
           assist: result.assist,
-          achievement: result.achievement,
+          achievement: result.achievement
+            ? toFullWidth(result.achievement)
+            : undefined,
         })) ?? []),
       ]
 
